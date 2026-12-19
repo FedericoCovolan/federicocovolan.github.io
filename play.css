@@ -1,5 +1,4 @@
 /* Play: Prato fiorito */
-.nav [aria-current]{color:var(--violet)}
 .play{display:grid;grid-template-columns:4fr 7fr;gap:6vw;align-items:start}
 .play .title{font-size:clamp(40px,6vw,104px)}.play .title em{display:table}
 .play .lead{font-size:clamp(20px,1.75vw,28px);line-height:1.3;text-wrap:pretty}

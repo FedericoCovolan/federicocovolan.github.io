@@ -1,5 +1,4 @@
 /* Get in touch */
-.nav [aria-current]{color:var(--violet)}
 .ways{margin-top:6vw;padding-right:130px}
 .ways li{border-top:1px solid var(--line)}.ways li:last-child{border-bottom:1px solid var(--line)}
 .ways a{display:grid;grid-template-columns:2fr 10fr;gap:24px;align-items:baseline;padding:24px 0 20px;text-decoration:none;transition:color .15s}

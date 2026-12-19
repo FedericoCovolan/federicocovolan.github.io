@@ -13,7 +13,7 @@ h1,h2,h3{font-family:var(--head);font-weight:700;line-height:1}
 .skip{position:absolute;left:-999px;top:8px;background:var(--bg);padding:8px 12px;z-index:40}.skip:focus{left:8px}
 
 .nav{position:sticky;top:0;z-index:30;height:var(--nav);padding:0 var(--gut);display:flex;justify-content:space-between;align-items:center;background:var(--bg)}
-.nav a{text-decoration:none}.nav a:hover{color:var(--violet)}
+.nav a{text-decoration:none}.nav a:hover{color:var(--violet)}.nav [aria-current]{color:var(--violet);font-weight:600}
 .nav .touch{text-decoration:underline;text-decoration-color:var(--violet);text-decoration-thickness:2px;text-underline-offset:.3em}
 .logo{font:700 25px/1 var(--head)}.nav nav{display:flex;gap:28px}
 

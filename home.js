@@ -246,6 +246,14 @@
   });
   $('#rows').addEventListener('pointermove', e => { if (!shown) return; const [x, y] = place(e); if (reduce) { px.jump(x); py.jump(y); } else { px.set(x); py.set(y); } });
 
+  /* ---------- Navbar: Projects lights up while the projects are on screen ---------- */
+  const tab = $('.nav a[href="#work"]'), seen = new Set();
+  const spy = new IntersectionObserver(es => {
+    es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target));
+    seen.size ? tab.setAttribute('aria-current', 'true') : tab.removeAttribute('aria-current');
+  }, { rootMargin: '-45% 0px -55% 0px' });
+  ['#work', '#index'].forEach(id => spy.observe($(id)));
+
   /* ---------- Layout changes ---------- */
   new ResizeObserver(() => { if (!active) sit(); route(); rest(); }).observe(document.body);
 })();
