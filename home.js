@@ -71,9 +71,18 @@
   /* On touch screens the sentence rests lower and rises to make room for its projects */
   const h1 = $('h1'), lift = motionValue(0);
   styleEffect(h1, { y: lift });
+  /* so does the line under it: at rest it stays clear of the browser bar, then goes below the images */
+  const role = $('.role'), drop = motionValue(0);
+  styleEffect(role, { y: drop });
   const low = () => wide.matches || fine ? 0 : $('#cards').offsetHeight * .42;
-  const settle = () => { const y = active ? 0 : low(); reduce ? lift.jump(y) : animate(lift, y, { type: 'spring', stiffness: 190, damping: 24 }); };
-  lift.jump(low());
+  const high = () => {
+    if (wide.matches || fine) return 0;
+    const screen = parseFloat(getComputedStyle(hero).minHeight) || innerHeight - hero.offsetTop;
+    return Math.min(0, Math.max(h1.offsetTop + h1.offsetHeight + low(), screen - 96 - role.offsetHeight) - role.offsetTop);
+  };
+  const settle = () => [[lift, low], [drop, high]].forEach(([v, rest]) => { const y = active ? 0 : rest(); reduce ? v.jump(y) : animate(v, y, { type: 'spring', stiffness: 190, damping: 24 }); });
+  const sit = () => { lift.jump(low()); drop.jump(high()); };
+  sit();
   const show = v => reduce ? lines.style.opacity = v : animate(lines, { opacity: v }, { duration: v ? .01 : .12 });
   lines.style.opacity = 0;
 
@@ -238,5 +247,5 @@
   $('#rows').addEventListener('pointermove', e => { if (!shown) return; const [x, y] = place(e); if (reduce) { px.jump(x); py.jump(y); } else { px.set(x); py.set(y); } });
 
   /* ---------- Layout changes ---------- */
-  new ResizeObserver(() => { if (!active) lift.jump(low()); route(); rest(); }).observe(document.body);
+  new ResizeObserver(() => { if (!active) sit(); route(); rest(); }).observe(document.body);
 })();
