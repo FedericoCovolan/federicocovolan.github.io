@@ -1,0 +1,17 @@
+/* Get in touch */
+.nav [aria-current]{color:var(--violet)}
+.ways{margin-top:6vw;padding-right:130px}
+.ways li{border-top:1px solid var(--line)}.ways li:last-child{border-bottom:1px solid var(--line)}
+.ways a{display:grid;grid-template-columns:2fr 10fr;gap:24px;align-items:baseline;padding:24px 0 20px;text-decoration:none;transition:color .15s}
+.ways span{color:var(--soft)}.ways b{font:700 clamp(30px,4vw,66px)/1.05 var(--head)}
+@media (hover:hover){.ways a:hover{color:var(--violet)}}
+.contact .rails circle{transition:r .2s}
+.now{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.chap.now h2{font:400 16px/1.45 var(--text);margin-bottom:10px}
+.now p{font-weight:300;font-size:clamp(22px,2.3vw,36px);line-height:1.25;max-width:17em;text-wrap:balance}
+.now a{text-decoration-color:var(--violet);text-decoration-thickness:2px;transition:color .15s}.now a:hover{color:var(--violet)}
+@media (max-width:899px){
+  .ways{margin-top:64px;padding-right:46px}
+  .ways a{grid-template-columns:1fr;gap:4px;padding:18px 0 16px}.ways b{font-size:min(5.8vw,44px)}
+  .now{grid-template-columns:1fr;gap:40px}
+}

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snake | Federico Covolan</title>
+<meta name="description" content="Play Snake: a line that grows with every dot it connects.">
+<link rel="canonical" href="https://federicocovolan.github.io/play_snake.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#F9F9F9">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Snake | Federico Covolan">
+<meta property="og:description" content="Play Snake: a line that grows with every dot it connects.">
+<meta property="og:url" content="https://federicocovolan.github.io/play_snake.html">
+<meta property="og:image" content="https://federicocovolan.github.io/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/Reglo-Bold.otf" as="font" type="font/otf" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="project.css">
+<link rel="stylesheet" href="play.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><a class="logo" href="index.html">Federico Covolan</a>
+<nav aria-label="Main"><a href="index.html#work">Projects</a><a href="about.html">About me</a><a href="play.html" aria-current="page">Play</a><a class="touch" href="get_in_touch.html">Get in touch</a></nav></header>
+<main id="main">
+<section class="snake" id="snake">
+  <div class="yard" id="yard"><canvas id="board" aria-hidden="true"></canvas>
+    <div class="cover" id="cover"><h1>Snake</h1><p id="say" role="status"></p></div>
+    <a class="close" href="play.html" aria-label="All games"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></a></div>
+  <div class="desk">
+    <p class="score"><span class="label">Score</span><b id="score">000</b></p>
+    <div class="pad" role="group" aria-label="Direction"><button data-dir="up" aria-label="Up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4M5 11l7-7 7 7" transform="rotate(0 12 12)"/></svg></button><button data-dir="left" aria-label="Left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4M5 11l7-7 7 7" transform="rotate(-90 12 12)"/></svg></button><button data-dir="down" aria-label="Down"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4M5 11l7-7 7 7" transform="rotate(180 12 12)"/></svg></button><button data-dir="right" aria-label="Right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4M5 11l7-7 7 7" transform="rotate(90 12 12)"/></svg></button></div>
+    <button class="restart" id="again">Restart</button>
+  </div>
+</section>
+</main>
+<footer class="end" id="end">
+  <div class="string"><svg id="string" aria-hidden="true"><path/></svg><div id="grip"></div></div>
+  <a class="talk" href="get_in_touch.html">Start a conversation with me</a>
+  <div class="foot"><p><a href="mailto:federicocovolan60@gmail.com">Email</a><a href="https://www.linkedin.com/in/federicocovolan0423/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/covolanfederico/" target="_blank" rel="noopener">Instagram</a></p><p><span>© 2026 Federico Covolan</span><a href="privacy.html">Privacy &amp; Cookie Policy</a></p></div>
+</footer>
+<script src="motion.min.js"></script>
+<script src="common.js"></script>
+<script src="snake.js"></script>
+</body>
+</html>

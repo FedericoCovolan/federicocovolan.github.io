@@ -1,0 +1,32 @@
+/* About me */
+.nav [aria-current]{color:var(--violet)}
+.me{display:grid;grid-template-columns:7fr 5fr;column-gap:7vw;grid-template-rows:auto auto auto 1fr}
+.me .label,.me .title{grid-column:1/-1}
+.me .body{width:auto;margin-top:4.5vw}.me .body .lead{font-size:clamp(25px,2.9vw,46px);line-height:1.16;margin:0;text-wrap:pretty}
+.me .media{grid-column:2;grid-row:3/5;margin-top:9vw}
+.me .bio{grid-column:1;grid-row:4;margin-top:2.6vw;max-width:680px}
+.bio p,.cols p{font-size:19px;line-height:1.5;margin-bottom:1em;text-wrap:pretty}
+
+.chap h2.label{font:400 16px/1.45 var(--text);margin-bottom:18px}
+.edu li{display:grid;grid-template-columns:2fr 6fr 4fr;gap:24px;align-items:baseline;padding:18px 0 16px;border-top:1px solid var(--line)}
+.edu li:last-child{border-bottom:1px solid var(--line)}
+.edu b{font:700 clamp(25px,2.5vw,38px)/1.05 var(--head);text-wrap:balance}.edu .y{text-align:left}.edu i{font-style:normal;color:var(--soft)}
+
+/* five circles that slide into each other */
+.fields{--d:calc((100vw - 2*var(--gut))/4.2);display:flex;margin:5vw 0}
+.fields li{flex:none;width:var(--d);height:var(--d);margin-right:calc(var(--d)*-.2);border-radius:50%;display:grid;place-items:center;text-align:center;padding:0 calc(var(--d)*.24);font:700 clamp(19px,2.2vw,36px)/1.05 var(--head);mix-blend-mode:multiply;background:#E2CCFF}
+.fields li:nth-child(2){background:#CDCBFF}.fields li:nth-child(3){background:#F6CFF8}.fields li:nth-child(4){background:#D3BBF5}.fields li:nth-child(5){background:#F0E5F9}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:24px 48px}
+.off{margin-top:5vw}.off div{border-top:1px solid var(--line);padding-top:16px}.off h3{font-size:clamp(25px,2.3vw,36px);margin-bottom:12px}.off p{color:var(--soft)}
+
+.chap .three{margin-top:5vw}.chap .three img{aspect-ratio:4/3;object-fit:cover}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:56px}.facts div{border-top:1px solid var(--line);padding-top:12px}.facts dt{color:var(--soft)}
+
+@media (max-width:899px){
+  .chap .three{margin-top:40px}
+  .me{display:block}.me .body{margin-top:24px}.me .media{margin-top:56px}.me .bio{margin-top:40px}
+  .edu li{grid-template-columns:1fr;gap:6px}
+  .fields{--d:min(56vw,300px);display:block;margin:34px 0}
+  .fields li{margin:0 0 calc(var(--d)*-.42);font-size:min(7vw,36px)}.fields li:nth-child(even){margin-left:calc(100% - var(--d))}.fields li:last-child{margin-bottom:0}
+  .cols{grid-template-columns:1fr}.off{margin-top:34px}.facts{grid-template-columns:1fr 1fr;margin-top:40px}
+}

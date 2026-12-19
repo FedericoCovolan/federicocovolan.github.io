@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://federicocovolan.github.io/sitemap.xml
