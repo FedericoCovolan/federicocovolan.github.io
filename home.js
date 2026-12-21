@@ -193,7 +193,7 @@
   route();
   scroll(follow);
   if (!reduce) {
-    $$('.pic').forEach(p => scroll(animate($('img', p), { transform: ['scale(1.08) translateY(-3%)', 'scale(1.08) translateY(3%)'] }, { ease: 'linear' }), { target: p, offset: ['start end', 'end start'] }));
+    $$('.pic').forEach(p => { const z = getComputedStyle(p).getPropertyValue('--zoom').trim() || 1.08; scroll(animate($('img', p), { transform: [`scale(${z}) translateY(-3%)`, `scale(${z}) translateY(3%)`] }, { ease: 'linear' }), { target: p, offset: ['start end', 'end start'] }); });
     $$('.work').forEach(w => { w.style.opacity = 0; inView(w, () => { animate(w, { opacity: [0, 1], y: [70, 0] }, { type: 'spring', stiffness: 110, damping: 20 }); }, { amount: .12 }); });
   }
 
